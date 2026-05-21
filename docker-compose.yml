@@ -1,0 +1,170 @@
+
+services:
+
+
+  # PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: hospital_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hospital_admin
+      POSTGRES_PASSWORD: tokoin2026
+      POSTGRES_DB: hospital_dwh
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d   # Scripts SQL d'initialisation
+    networks:
+      - hospital_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hospital_admin -d hospital_dwh"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  #  Adminer : Interface web légère pour PostgreSQL
+  adminer:
+    image: adminer:latest
+    container_name: hospital_adminer
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+      ADMINER_DESIGN: pepa-linha           # Thème plus lisible
+    networks:
+      - hospital_net
+
+
+  # 2) MongoDB
+  mongodb:
+    image: mongo:7
+    container_name: hospital_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: hospital_admin
+      MONGO_INITDB_ROOT_PASSWORD: tokoin2026
+      MONGO_INITDB_DATABASE: hospital_dwh
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - hospital_net
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+  #  Mongo Express : Interface web pour MongoDB
+  mongo-express:
+    image: mongo-express:latest
+    container_name: hospital_mongo_express
+    restart: unless-stopped
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: hospital_admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: tokoin2026
+      ME_CONFIG_MONGODB_URL: mongodb://hospital_admin:tokoin2026@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: tokoin2026
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "true"
+    networks:
+      - hospital_net
+
+  # Zookeeper
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    container_name: hospital_zookeeper
+    restart: unless-stopped
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    networks:
+      - hospital_net
+
+  # 4) Kafka
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: hospital_kafka
+    restart: unless-stopped
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"        # Port externe (depuis Windows hôte)
+      - "29092:29092"      # Port interne (entre conteneurs)
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    networks:
+      - hospital_net
+
+
+  # Kafka UI : Interface web pour visualiser Kafka (optionnel mais utile)
+  kafka-ui:
+    image: provectuslabs/kafka-ui:latest
+    container_name: hospital_kafka_ui
+    restart: unless-stopped
+    depends_on:
+      - kafka
+    ports:
+      - "8085:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: hospital-cluster
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      KAFKA_CLUSTERS_0_ZOOKEEPER: zookeeper:2181
+    networks:
+      - hospital_net
+
+  # Metabase
+  metabase:
+    image: metabase/metabase:latest
+    container_name: hospital_metabase
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: hospital_dwh
+      MB_DB_PORT: 5432
+      MB_DB_USER: hospital_admin
+      MB_DB_PASS: tokoin2026  
+      MB_DB_HOST: postgres
+    volumes:
+      - metabase_data:/metabase-data
+    networks:
+      - hospital_net
+
+networks:
+  hospital_net:
+    driver: bridge
+    name: hospital_net
+
+
+volumes:
+  postgres_data:
+    name: hospital_postgres_data
+  mongo_data:
+    name: hospital_mongo_data
+  metabase_data:
+    name: hospital_metabase_data
