@@ -135,7 +135,7 @@ services:
 
   # Metabase
   metabase:
-    image: metabase/metabase:latest
+    image: metabase/metabase:v0.61.1 
     container_name: hospital_metabase
     restart: unless-stopped
     depends_on:
@@ -154,6 +154,7 @@ services:
       - metabase_data:/metabase-data
     networks:
       - hospital_net
+    
 
 networks:
   hospital_net:
