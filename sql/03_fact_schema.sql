@@ -29,6 +29,7 @@ CREATE INDEX idx_fact_service    ON dwh.fact_consultations(service_key);
 CREATE INDEX idx_fact_medicament ON dwh.fact_consultations(medicament_key);
 CREATE INDEX idx_fact_date       ON dwh.fact_consultations(date_key);
 
+
 -- Verification de la création de la table de faits 
 SELECT table_name
 FROM information_schema.tables

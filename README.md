@@ -104,7 +104,7 @@ Ouvrir : http://localhost:8080
 
 Ouvrir : http://localhost:8081
 
-- **Basic Auth** : `admin` / `tokoin2026`
+- **Basic Auth** : `hospital_admin` / `tokoin2026`
 
 ### Kafka UI
 
