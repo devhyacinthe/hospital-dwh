@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.relational="http:///orgomg/cwm/resource/relational.ecore">
+  <TalendMetadata:DatabaseConnection xmi:id="_fyq8MFhuEfGfONqFikJZwQ" name="STAGING_HOSPITAL_PG" id="_DQPdgFhuEfGfONqFikJZwQ" label="STAGING_HOSPITAL_PG" dataPackage="_f0ruYFhuEfGfONqFikJZwQ" DatabaseType="PostgreSQL" DriverClass="org.postgresql.Driver" URL="jdbc:postgresql://localhost:5432/hospital_dwh?" dbVersionString="V9_X" Port="5432" Username="hospital_admin" Password="enc:system.encryption.key.v1:ocIrRJj6IWbtGGyfFd4EW3wAzjfjGqphNM1G7JNeH5HBsw0xkGk=" ServerName="localhost" DatasourceName="" FileFieldName="" SID="hospital_dwh" SqlSynthax="" StringQuote="" NullChar="" DbmsId="postgres_id" ProductId="POSTGRESQL" AdditionalParams="" StandardSQL="true" SQLMode="false" UiSchema="staging">
+    <taggedValue xmi:id="_fytYcFhuEfGfONqFikJZwQ" tag="Is Conn Need Reload" value="false"/>
+    <taggedValue xmi:id="_fzmwUFhuEfGfONqFikJZwQ" tag="package filter" value=""/>
+    <taggedValue xmi:id="_fz0ywFhuEfGfONqFikJZwQ" tag="Status" value=""/>
+    <taggedValue xmi:id="_fz0ywVhuEfGfONqFikJZwQ" tag="Version" value="0.1"/>
+    <taggedValue xmi:id="_fz0ywlhuEfGfONqFikJZwQ" tag="Purpose" value=""/>
+    <taggedValue xmi:id="_fz1Z0FhuEfGfONqFikJZwQ" tag="Description" value=""/>
+    <taggedValue xmi:id="_fz1Z0VhuEfGfONqFikJZwQ" tag="Author" value=""/>
+    <taggedValue xmi:id="_fz1Z0lhuEfGfONqFikJZwQ" tag="otherParameter"/>
+    <taggedValue xmi:id="_f0I70FhuEfGfONqFikJZwQ" tag="DB ProductName" value="PostgreSQL"/>
+    <taggedValue xmi:id="_f0I70VhuEfGfONqFikJZwQ" tag="DB ProductVersion" value="15.17 (Debian 15.17-1.pgdg13+1)"/>
+    <taggedValue xmi:id="_f0I70lhuEfGfONqFikJZwQ" tag="DB IdentifierQuoteString" value="&quot;"/>
+    <parameters xmi:id="_fytYcVhuEfGfONqFikJZwQ" key="CONN_PARA_KEY_USERNAME" value="hospital_admin"/>
+  </TalendMetadata:DatabaseConnection>
+  <orgomg.cwm.resource.relational:Catalog xmi:id="_f0ruYFhuEfGfONqFikJZwQ" name="hospital_dwh" dataManager="_fyq8MFhuEfGfONqFikJZwQ">
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_f0sVcFhuEfGfONqFikJZwQ" name="staging"/>
+  </orgomg.cwm.resource.relational:Catalog>
+</xmi:XMI>
