@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:TalendMetadata="http://www.talend.org/metadata/connection/2010" xmlns:orgomg.cwm.resource.relational="http:///orgomg/cwm/resource/relational.ecore">
+  <TalendMetadata:DatabaseConnection xmi:id="_ZxqhEFdzEfGHYM3k01KbFw" name="PG_ExploreTogo_Core" id="_QzuVsFdzEfGHYM3k01KbFw" label="PG_ExploreTogo_Core" dataPackage="_Cz-vwFsVEfGDuMM_hsKZ4A" ContextMode="true" ContextId="_W2gGwFePEfGHYM3k01KbFw" contextName="Local" DatabaseType="PostgreSQL" DriverClass="org.postgresql.Driver" URL="jdbc:postgresql://localhost:5432/exploretogo?" dbVersionString="V9_X" Port="context.db_port" Username="context.db_user" Password="context.db_password" ServerName="context.db_host" DatasourceName="" FileFieldName="" SID="context.db_name" SqlSynthax="" StringQuote="" NullChar="" DbmsId="postgres_id" ProductId="POSTGRESQL" AdditionalParams="context.data_dir" StandardSQL="true" SQLMode="false" UiSchema="context.db_schema_core">
+    <taggedValue xmi:id="_ZxqhEVdzEfGHYM3k01KbFw" tag="Is Conn Need Reload" value="false"/>
+    <taggedValue xmi:id="_ZyfAcFdzEfGHYM3k01KbFw" tag="package filter" value=""/>
+    <taggedValue xmi:id="_Zyg1oFdzEfGHYM3k01KbFw" tag="Status" value=""/>
+    <taggedValue xmi:id="_Zyg1oVdzEfGHYM3k01KbFw" tag="Version" value="0.1"/>
+    <taggedValue xmi:id="_Zyg1oldzEfGHYM3k01KbFw" tag="Purpose" value=""/>
+    <taggedValue xmi:id="_Zyg1o1dzEfGHYM3k01KbFw" tag="Description" value=""/>
+    <taggedValue xmi:id="_Zyg1pFdzEfGHYM3k01KbFw" tag="Author" value=""/>
+    <taggedValue xmi:id="_Zyg1pVdzEfGHYM3k01KbFw" tag="otherParameter"/>
+    <taggedValue xmi:id="_ZzE2UFdzEfGHYM3k01KbFw" tag="DB ProductName" value="PostgreSQL"/>
+    <taggedValue xmi:id="_ZzE2UVdzEfGHYM3k01KbFw" tag="DB ProductVersion" value="15.17 (Debian 15.17-1.pgdg13+1)"/>
+    <taggedValue xmi:id="_ZzE2UldzEfGHYM3k01KbFw" tag="DB IdentifierQuoteString" value="&quot;"/>
+    <parameters xmi:id="_ZxqhEldzEfGHYM3k01KbFw" key="CONN_PARA_KEY_USERNAME" value="context.db_user"/>
+    <parameters xmi:id="_7a_I8FsUEfGDuMM_hsKZ4A" key="CONN_PARA_KEY_MAPRDB_TABLE_NS_MAPPING" value=""/>
+  </TalendMetadata:DatabaseConnection>
+  <orgomg.cwm.resource.relational:Catalog xmi:id="_Cz-vwFsVEfGDuMM_hsKZ4A" name="exploretogo" dataManager="_ZxqhEFdzEfGHYM3k01KbFw">
+    <ownedElement xsi:type="orgomg.cwm.resource.relational:Schema" xmi:id="_Cz-vwVsVEfGDuMM_hsKZ4A" name="core"/>
+  </orgomg.cwm.resource.relational:Catalog>
+</xmi:XMI>

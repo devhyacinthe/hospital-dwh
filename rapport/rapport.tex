@@ -1,0 +1,1146 @@
+% ============================================================================
+%  RAPPORT DE PROJET — INF2223
+%  Architecture Big Data Hospitalière — Hôpital de Tokoin
+%  Master IA & BD — EPL — 2025-2026
+%
+%  Compilation : pdflatex rapport.tex (x2 pour la table des matières)
+% ============================================================================
+
+\documentclass[a4paper,11pt,oneside]{report}
+
+% ---------------- PACKAGES ----------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{setspace}
+
+% ---------------- COULEURS (thème vert médical) ----------------
+\definecolor{medgreen}{RGB}{0, 102, 80}        % vert médical principal
+\definecolor{medgreenlight}{RGB}{220, 240, 232} % vert clair pour fonds
+\definecolor{medgreendark}{RGB}{0, 60, 47}     % vert foncé
+\definecolor{codegray}{RGB}{245, 245, 245}
+\definecolor{codecomment}{RGB}{106, 153, 85}
+\definecolor{codekeyword}{RGB}{0, 102, 80}
+\definecolor{codestring}{RGB}{163, 21, 21}
+
+% ---------------- LIENS HYPERTEXTE ----------------
+\hypersetup{
+    colorlinks=true,
+    linkcolor=medgreen,
+    urlcolor=medgreen,
+    citecolor=medgreen,
+    pdftitle={Rapport INF2223 - Architecture Big Data Hospitaliere},
+    pdfauthor={Master IA & BD - EPL},
+}
+
+% ---------------- TITRES DE CHAPITRES ----------------
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{medgreen}}
+  {\filright\Large CHAPITRE \thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filright}
+  [\vspace{1ex}{\titlerule}]
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{medgreendark}}
+  {\thesection}{1em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{medgreen}}
+  {\thesubsection}{1em}{}
+
+% ---------------- EN-TÊTES ET PIEDS DE PAGE ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\small\textcolor{medgreen}{\textbf{INF2223}} -- Hôpital de Tokoin}
+\fancyhead[R]{\small\textcolor{medgreen}{Master IA \& BD -- EPL}}
+\fancyfoot[C]{\small\thepage}
+
+% ---------------- LISTINGS (code source) ----------------
+\lstdefinestyle{sqlstyle}{
+    backgroundcolor=\color{codegray},
+    commentstyle=\color{codecomment}\itshape,
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=8pt,
+    numberstyle=\tiny\color{gray},
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{medgreen!30},
+    framerule=0.5pt,
+    xleftmargin=15pt,
+    xrightmargin=5pt
+}
+\lstset{style=sqlstyle}
+
+% ---------------- LISTES PERSONNALISÉES ----------------
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
+
+% ---------------- ESPACEMENT DES LIGNES ----------------
+\onehalfspacing
+
+% ---------------- COMMANDES PERSONNALISÉES ----------------
+% Macro pour insérer un placeholder de figure
+\newcommand{\placeholderfigure}[2]{%
+    \begin{figure}[H]
+        \centering
+        \fbox{\begin{minipage}[c][6cm][c]{0.85\textwidth}
+            \centering
+            \textcolor{gray}{\Large\textbf{[ESPACE RÉSERVÉ POUR CAPTURE]}}\\[1ex]
+            \textcolor{medgreen}{\textit{#2}}
+        \end{minipage}}
+        \caption{#2}
+        \label{fig:#1}
+    \end{figure}
+}
+
+% Encadré coloré pour les "à retenir"
+\newcommand{\highlight}[1]{%
+    \begin{center}
+    \fcolorbox{medgreen}{medgreenlight}{%
+        \begin{minipage}{0.9\textwidth}
+            \vspace{4pt}#1\vspace{4pt}
+        \end{minipage}}
+    \end{center}
+}
+
+% ============================================================================
+%  DÉBUT DU DOCUMENT
+% ============================================================================
+\begin{document}
+
+% ============================================================================
+%  PAGE DE GARDE
+% ============================================================================
+\begin{titlepage}
+    \pagestyle{empty}
+    \begin{center}
+        \vspace*{0.3cm}
+
+        % Bandeau supérieur
+        {\large \textcolor{medgreen}{\textbf{ÉCOLE POLYTECHNIQUE DE LOMÉ}}}\\[0.2cm]
+        {\normalsize Université de Lomé -- Togo}\\[0.2cm]
+        {\normalsize \textit{Master en Intelligence Artificielle \& Big Data}}\\[0.6cm]
+
+        % Ligne décorative
+        \textcolor{medgreen}{\rule{\textwidth}{2pt}}\\[0.2cm]
+        \textcolor{medgreen}{\rule{\textwidth}{0.5pt}}\\[1cm]
+
+        % Titre du projet
+        {\Large \textbf{RAPPORT DE PROJET}}\\[0.3cm]
+        {\large \textcolor{medgreen}{\textbf{INF2223}}}\\[1.2cm]
+
+        % Sujet
+        {\huge \textbf{\textcolor{medgreendark}{Architecture Big Data}}}\\[0.3cm]
+        {\huge \textbf{\textcolor{medgreendark}{Hospitalière}}}\\[0.5cm]
+        {\Large \textit{Conception et mise en œuvre d'un Data Warehouse}}\\[0.15cm]
+        {\Large \textit{pour l'Hôpital de Tokoin}}\\[1.5cm]
+
+        % Ligne décorative
+        \textcolor{medgreen}{\rule{0.6\textwidth}{0.5pt}}\\[0.8cm]
+
+        % Informations
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushleft}
+                \textbf{\textcolor{medgreen}{Présenté par :}}\\[0.2cm]
+                
+                \begin{tabular}{l}
+                    1. AREGBA-TISSOU Ulrich \\[0.2cm]
+                    2. d'ALMEIDA Hyacinthe \\[0.2cm]
+                    3. ACOTIE Sam \\[0.2cm]
+                    4. PIO Cyrille \\[0.2cm]
+                    5. HOUNAKE Josias\\
+                \end{tabular}
+            \end{flushleft}
+        \end{minipage}
+        \hfill
+        \begin{minipage}{0.45\textwidth}
+            \begin{flushright}
+                \textbf{\textcolor{medgreen}{Sous la direction de :}}\\[0.2cm]
+                \textbf{Dr. Festus TAMAKLOE}\\[0.2cm]
+                \textit{Enseignant}\\
+            \end{flushright}
+        \end{minipage}\\[1.5cm]
+
+        % Bas de page
+        \textcolor{medgreen}{\rule{\textwidth}{0.5pt}}\\[0.2cm]
+        \textcolor{medgreen}{\rule{\textwidth}{2pt}}\\[0.3cm]
+
+        {\large \textbf{Année académique 2025 -- 2026}}\\[0.2cm]
+        {\normalsize Lomé, Togo}
+
+    \end{center}
+\end{titlepage}
+
+% ============================================================================
+%  PAGES PRÉLIMINAIRES
+% ============================================================================
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% --------- RÉSUMÉ ---------
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Ce projet présente la conception et la mise en œuvre d'une architecture Big Data complète destinée à l'\textbf{Hôpital de Tokoin} à Lomé. L'objectif est d'unifier des données hospitalières issues de sources hétérogènes (XML, CSV, TXT, XLSX, JSON) au sein d'un Data Warehouse PostgreSQL, puis de les exploiter via une base NoSQL MongoDB et des dashboards Metabase.
+
+La solution repose sur une pile technologique containerisée avec Docker Compose (PostgreSQL, MongoDB, Kafka, Metabase) et un ETL Talend Open Studio. Le projet aboutit à un schéma en étoile complet (\textit{1 table de faits, 6 dimensions}), un ensemble de vues KPI analytiques exploitant les fonctions fenêtres SQL, six dashboards décisionnels Metabase, et des pipelines d'agrégation MongoDB.
+
+\bigskip
+\noindent\textbf{Mots-clés :} Big Data, Data Warehouse, ETL, Talend, PostgreSQL, MongoDB, Metabase, Docker, Schéma en étoile, Décisionnel hospitalier.
+
+\vspace{2cm}
+
+% --------- TABLE DES MATIÈRES ---------
+\renewcommand{\contentsname}{\textcolor{medgreen}{Table des matières}}
+\tableofcontents
+\newpage
+
+% --------- LISTE DES FIGURES ---------
+\renewcommand{\listfigurename}{\textcolor{medgreen}{Liste des figures}}
+\listoffigures
+\newpage
+
+% --------- LISTE DES TABLEAUX ---------
+\renewcommand{\listtablename}{\textcolor{medgreen}{Liste des tableaux}}
+\listoftables
+\newpage
+
+% ============================================================================
+%  CORPS DU RAPPORT
+% ============================================================================
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================================
+%  CHAPITRE 1 — INTRODUCTION
+% ============================================================================
+\chapter{Introduction générale}
+
+\section{Contexte du projet}
+
+L'Hôpital de Tokoin, situé à Lomé au Togo, est l'un des principaux centres hospitaliers du pays. Comme de nombreuses structures de santé, il génère quotidiennement un volume important de données issues de sources variées : dossiers patients, consultations médicales, admissions urgentes, analyses de laboratoire, prescriptions médicamenteuses, etc.
+
+Ces données, stockées dans des formats hétérogènes (fichiers XML, CSV, Excel, JSON, TXT), sont actuellement \textbf{cloisonnées} et difficilement exploitables pour la prise de décision médicale et administrative. Il devient donc impératif de mettre en place une \textbf{architecture Big Data unifiée} permettant :
+
+\begin{itemize}
+    \item la centralisation des données hospitalières,
+    \item leur transformation en informations analytiques fiables,
+    \item leur restitution sous forme de dashboards décisionnels accessibles aux médecins et administrateurs.
+\end{itemize}
+
+\section{Problématique}
+
+\highlight{
+    \textbf{Comment concevoir une architecture Big Data scalable, hybride (SQL/NoSQL) et reproductible permettant d'unifier les sources de données hospitalières hétérogènes et de produire des indicateurs décisionnels exploitables ?}
+}
+
+\section{Objectifs}
+
+Le projet poursuit cinq objectifs principaux :
+
+\begin{enumerate}
+    \item \textbf{Déployer un environnement Big Data containerisé} avec Docker Compose.
+    \item \textbf{Ingérer des données multi-sources} (XML, CSV, TXT, XLSX, JSON) via Talend Open Studio.
+    \item \textbf{Modéliser un Data Warehouse} en schéma étoile avec dimensions et table de faits.
+    \item \textbf{Produire des KPI hospitaliers} via des fonctions analytiques SQL et des dashboards Metabase.
+    \item \textbf{Exploiter MongoDB} pour stocker les dossiers patients enrichis et réaliser des agrégations décisionnelles.
+\end{enumerate}
+
+\section{Outils et technologies utilisés}
+
+L'environnement technique mobilisé pour ce projet est résumé dans le tableau \ref{tab:stack}.
+
+\begin{table}[H]
+\centering
+\caption{Stack technique du projet}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{\textcolor{medgreen}{Outil}} & \textbf{\textcolor{medgreen}{Rôle dans le projet}} \\
+\midrule
+Docker Compose & Orchestration de 8 conteneurs (PostgreSQL, MongoDB, Kafka, Metabase, etc.) \\
+PostgreSQL 16 & SGBD relationnel : staging et Data Warehouse \\
+MongoDB 7 & Base NoSQL documentaire pour les dossiers patients \\
+Apache Kafka + Zookeeper & Bus de messages pour les flux temps réel (urgences) \\
+Talend Open Studio & ETL graphique pour l'ingestion et la transformation \\
+Metabase & Plateforme BI et dashboards interactifs \\
+Adminer & Interface web légère pour administrer PostgreSQL \\
+Mongo Express & Interface web pour explorer MongoDB \\
+Kafka UI & Interface de visualisation des topics Kafka \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Plan du rapport}
+
+Ce rapport est organisé en huit chapitres reflétant les neuf exercices du projet :
+
+\begin{itemize}
+    \item Le \textbf{chapitre 2} présente l'architecture globale de la solution.
+    \item Le \textbf{chapitre 3} décrit le déploiement de l'environnement Docker.
+    \item Le \textbf{chapitre 4} détaille l'ingestion ETL multi-sources avec Talend.
+    \item Le \textbf{chapitre 5} expose la modélisation du Data Warehouse (dimensions et faits).
+    \item Le \textbf{chapitre 6} présente les KPI analytiques produits via SQL.
+    \item Le \textbf{chapitre 7} décrit les six dashboards Metabase.
+    \item Le \textbf{chapitre 8} traite de l'export et des agrégations MongoDB.
+    \item La \textbf{conclusion} dresse un bilan et propose des perspectives.
+\end{itemize}
+
+% ============================================================================
+%  CHAPITRE 2 — ARCHITECTURE GLOBALE
+% ============================================================================
+\chapter{Architecture globale de la solution}
+
+\section{Vue d'ensemble}
+
+L'architecture mise en place suit un pipeline complet allant de la \textbf{collecte multi-sources} à la \textbf{prise de décision médicale}. Elle repose sur huit couches logiques décrites dans la figure \ref{fig:archi-globale}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/archi-globale.png}
+    \caption{Architecture globale du pipeline décisionnel hospitalier}
+    \label{fig:archi-globale}
+\end{figure}
+
+\section{Choix architecturaux}
+
+\subsection{Séparation des couches}
+
+Trois schémas PostgreSQL distincts ont été créés pour garantir la \textbf{traçabilité} et la \textbf{maintenabilité} :
+
+\begin{itemize}
+    \item \texttt{staging} : tables brutes ingérées depuis les sources (\texttt{stg\_*}),
+    \item \texttt{dwh} : tables analytiques modélisées (\texttt{dim\_*} et \texttt{fact\_*}),
+    \item \texttt{public} : non utilisé (réservé à PostgreSQL).
+\end{itemize}
+
+\highlight{
+    \textbf{Justification :} cette séparation respecte les bonnes pratiques de modélisation en couches (\textit{layered architecture}). Les données brutes ne sont jamais altérées, permettant de rejouer les transformations en cas d'erreur.
+}
+
+\subsection{Hybridation SQL / NoSQL}
+
+Le projet combine deux paradigmes complémentaires :
+
+\begin{itemize}
+    \item \textbf{PostgreSQL (relationnel)} pour le modèle dimensionnel, les KPI agrégés et les jointures multi-tables performantes.
+    \item \textbf{MongoDB (documentaire)} pour les \textit{dossiers patients} consolidés, avec sous-documents imbriqués (consultations, analyses, urgences),  idéal pour des requêtes sans jointures.
+\end{itemize}
+
+\subsection{Containerisation}
+
+L'ensemble de la pile est déployé via \textbf{Docker Compose}, garantissant la reproductibilité de l'environnement sur n'importe quelle machine. Un réseau Docker dédié (\texttt{hospital\_net}) isole les conteneurs et permet leur communication par nom de service.
+
+\section{Sources de données}
+
+Les sept fichiers sources fournis sont décrits dans le tableau \ref{tab:sources}.
+
+\begin{table}[H]
+\centering
+\caption{Sources de données hospitalières}
+\label{tab:sources}
+\begin{tabularx}{\textwidth}{l l c X}
+\toprule
+\textbf{Fichier} & \textbf{Format} & \textbf{Lignes} & \textbf{Contenu} \\
+\midrule
+\texttt{patients.xml} & XML & 1\,000 & Informations personnelles des patients \\
+\texttt{medecins.xlsx} & Excel & 200 & Liste des médecins et spécialités \\
+\texttt{services.csv} & CSV & 10 & Services hospitaliers et capacités \\
+\texttt{medicaments.csv} & CSV & 150 & Référentiel médicaments \\
+\texttt{consultations.txt} & TXT (pipe) & 5\,000 & Historique des consultations \\
+\texttt{analyses.csv} & CSV & 3\,000 & Résultats d'analyses de laboratoire \\
+\texttt{urgences.json} & JSON & 1\,000 & Admissions aux urgences \\
+\midrule
+\textbf{Total} & 7 formats & \textbf{10\,360} & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+%  CHAPITRE 3 — ENVIRONNEMENT DOCKER
+% ============================================================================
+\chapter{Environnement Big Data containerisé}
+
+\section{Objectif}
+
+Le premier exercice consiste à déployer l'ensemble des services Big Data nécessaires au projet sous forme de conteneurs Docker, orchestrés par un fichier \texttt{docker-compose.yml}.
+
+\section{Services déployés}
+
+Huit conteneurs sont définis dans le fichier \texttt{docker-compose.yml}, reliés par un réseau dédié \texttt{hospital\_net}.
+
+\begin{table}[H]
+\centering
+\caption{Conteneurs Docker déployés}
+\label{tab:containers}
+\begin{tabularx}{\textwidth}{l c X}
+\toprule
+\textbf{Conteneur} & \textbf{Port} & \textbf{Rôle} \\
+\midrule
+\texttt{hospital\_postgres} & 5432 & Data Warehouse PostgreSQL \\
+\texttt{hospital\_adminer} & 8080 & Interface web PostgreSQL \\
+\texttt{hospital\_mongodb} & 27017 & Base NoSQL MongoDB \\
+\texttt{hospital\_mongo\_express} & 8081 & Interface web MongoDB \\
+\texttt{hospital\_zookeeper} & 2181 & Coordination Kafka \\
+\texttt{hospital\_kafka} & 9092 & Bus de messages \\
+\texttt{hospital\_kafka\_ui} & 8085 & Interface web Kafka \\
+\texttt{hospital\_metabase} & 3000 & Plateforme BI \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Configuration clé}
+
+Plusieurs décisions techniques importantes ont été prises lors de la rédaction du fichier \texttt{docker-compose.yml} :
+
+\begin{itemize}
+    \item \textbf{Healthchecks} : PostgreSQL et MongoDB intègrent des vérifications de santé. Metabase attend que PostgreSQL soit \texttt{healthy} avant de démarrer.
+    \item \textbf{Volumes persistants nommés} : les données survivent aux redémarrages (\texttt{docker compose down} ne les efface pas).
+    \item \textbf{Kafka avec double listener} : un port pour la communication entre conteneurs (\texttt{29092}) et un pour l'hôte Windows (\texttt{9092}).
+\end{itemize}
+
+\section{Vérification du déploiement}
+
+Une fois la commande \texttt{docker compose up -d} exécutée, l'état des huit conteneurs est vérifié.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/docker-ps.png}
+    \caption{Liste des conteneurs Docker actifs (\texttt{docker compose ps})}
+    \label{fig:docker-ps}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/metabase-home.png}
+    \caption{Page d'accueil de Metabase à l'adresse http://localhost:3000}
+    \label{fig:metabase-home}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/adminer-login.png}
+    \caption{Connexion à PostgreSQL via Adminer)}
+    \label{fig:adminer-login}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/mongo-express.png}
+    \caption{Interface Mongo Express}
+    \label{fig:mongo-express}
+\end{figure}
+
+% ============================================================================
+%  CHAPITRE 4 — INGESTION ETL
+% ============================================================================
+\chapter{Ingestion multi-sources avec Talend}
+
+\section{Objectif}
+
+L'exercice 2 consiste à \textbf{ingérer les sept sources hétérogènes} et à les centraliser dans le schéma \texttt{staging} de PostgreSQL, après un premier nettoyage (typage, trim, encodage UTF-8).
+
+\section{Schéma de staging}
+
+Un script SQL crée sept tables de staging, une par source. Chaque table conserve fidèlement la structure du fichier d'origine, avec un typage strict adapté à PostgreSQL.
+
+\begin{lstlisting}[language=SQL, caption=Extrait du script \texttt{01\_staging\_schema.sql}]
+CREATE SCHEMA IF NOT EXISTS staging;
+SET search_path TO staging;
+
+CREATE TABLE stg_patients (
+    patient_id       VARCHAR(10)  NOT NULL,
+    nom              VARCHAR(100),
+    prenom           VARCHAR(100),
+    sexe             CHAR(1),
+    date_naissance   DATE,
+    ville            VARCHAR(100),
+    telephone        VARCHAR(20),
+    groupe_sanguin   VARCHAR(5),
+    date_creation    DATE,
+    CONSTRAINT pk_stg_patients PRIMARY KEY (patient_id)
+);
+-- (idem pour les 6 autres tables)
+\end{lstlisting}
+
+\section{Jobs Talend}
+
+Sept jobs Talend ont été développés, un par source de données. Chaque job suit le motif standard imposé par l'énoncé :
+
+\begin{center}
+\texttt{tFileInput* \(\rightarrow\) tMap \(\rightarrow\) tLogRow \(\rightarrow\) tPostgresqlOutput}
+\end{center}
+
+\begin{table}[H]
+\centering
+\caption{Jobs Talend d'ingestion}
+\label{tab:jobs-ingestion}
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Job} & \textbf{Composant source} & \textbf{Table cible} \\
+\midrule
+\texttt{JOB\_01\_patients\_xml} & \texttt{tFileInputXML} & \texttt{stg\_patients} \\
+\texttt{JOB\_02\_services\_csv} & \texttt{tFileInputDelimited} & \texttt{stg\_services} \\
+\texttt{JOB\_03\_medicaments\_csv} & \texttt{tFileInputDelimited} & \texttt{stg\_medicaments} \\
+\texttt{JOB\_04\_consultations\_txt} & \texttt{tFileInputDelimited} & \texttt{stg\_consultations} \\
+\texttt{JOB\_05\_medecins\_xls} & \texttt{tFileInputExcel} & \texttt{stg\_medecins} \\
+\texttt{JOB\_06\_urgences\_json} & \texttt{tFileInputJSON} & \texttt{stg\_urgences} \\
+\texttt{JOB\_07\_analyses\_csv} & \texttt{tFileInputDelimited} & \texttt{stg\_analyses} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Difficulté rencontrée : format Excel}
+
+Le composant \texttt{tFileInputExcel} a généré une exception OLE lors de la première exécution :
+\begin{verbatim}
+jxl.read.biff.BiffException: Unable to recognize OLE stream
+\end{verbatim}
+
+\textbf{Cause :} Talend utilise par défaut le moteur JXL (ancien format \texttt{.xls}), incompatible avec les fichiers \texttt{.xlsx} (format moderne OpenXML).
+
+\textbf{Solution :} cocher l'option \texttt{Read excel2007 file format (xlsx)} dans les paramètres du composant, qui bascule sur le moteur Apache POI.
+
+\section{Nettoyage des données}
+
+Les opérations de nettoyage réalisées dans les composants \texttt{tMap} sont récapitulées dans le tableau \ref{tab:nettoyage}.
+
+\begin{table}[H]
+\centering
+\caption{Opérations de nettoyage appliquées}
+\label{tab:nettoyage}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Opération} & \textbf{Justification} \\
+\midrule
+\texttt{StringHandling.TRIM()} & Suppression des espaces parasites en début/fin de chaîne \\
+Encodage UTF-8 forcé & Préservation des accents (Élevé, Négatif, Pédiatrie) \\
+Typage strict & Dates en \texttt{Date}, montants en \texttt{Integer}, températures en \texttt{Double} \\
+Normalisation casse & Sexe en majuscule, emails en minuscule \\
+Contrôle de bornes & Température plausible entre 30°C et 45°C \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Captures des jobs Talend}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-services.png}
+    \caption{Job \texttt{JOB\_02\_services\_csv} -- vue design}
+    \label{fig:job-services}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-services-tmap.png}
+    \caption{Configuration du composant \texttt{tMap} (nettoyage)}
+    \label{fig:job-services-tmap}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-services-run.png}
+    \caption{job-services-run}{Exécution du job avec sortie console (\texttt{tLogRow})}
+    \label{fig:job-services-run}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-xml.png}
+    \caption{Job d'ingestion XML (\texttt{JOB\_01\_patients\_xml})}
+    \label{fig:job-xml}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-json.png}
+    \caption{Job d'ingestion JSON (\texttt{JOB\_06\_urgences\_json})}
+    \label{fig:job-json}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-excel.png}
+    \caption{Job d'ingestion Excel (\texttt{JOB\_05\_medecins\_xls})}
+    \label{fig:job-excel}
+\end{figure}
+
+\section{Résultats}
+
+Après exécution des sept jobs, la vérification de l'ingestion est réalisée par une requête de comptage.
+
+\begin{lstlisting}[language=SQL, caption=Requête de vérification du staging]
+SELECT 'stg_patients'  AS table_name, COUNT(*) FROM staging.stg_patients
+UNION ALL SELECT 'stg_medecins',      COUNT(*) FROM staging.stg_medecins
+UNION ALL SELECT 'stg_services',      COUNT(*) FROM staging.stg_services
+UNION ALL SELECT 'stg_medicaments',   COUNT(*) FROM staging.stg_medicaments
+UNION ALL SELECT 'stg_consultations', COUNT(*) FROM staging.stg_consultations
+UNION ALL SELECT 'stg_analyses',      COUNT(*) FROM staging.stg_analyses
+UNION ALL SELECT 'stg_urgences',      COUNT(*) FROM staging.stg_urgences;
+\end{lstlisting}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/staging-counts.png}
+    \caption{Vérification du nombre d'enregistrements par table staging}
+    \label{fig:staging-counts}
+\end{figure}
+
+\highlight{
+\textbf{Résultat :} les 10\,360 enregistrements attendus ont été ingérés avec succès, sans perte ni doublon.
+}
+
+% ============================================================================
+%  CHAPITRE 5 — DATA WAREHOUSE
+% ============================================================================
+\chapter{Construction du Data Warehouse}
+
+\section{Modèle dimensionnel}
+
+Le Data Warehouse adopte un \textbf{schéma en étoile} (\textit{star schema}) suivant les principes de Ralph Kimball : une table de faits centrale entourée de six dimensions descriptives.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/star-schema.png}
+    \caption{Schéma en étoile du Data Warehouse (fact\_consultations et 6 dimensions)}
+    \label{fig:star-schema}
+\end{figure}
+
+\section{Création des dimensions}
+
+Les six dimensions sont créées dans le schéma \texttt{dwh} avec des \textbf{surrogate keys} (clés techniques auto-incrémentées).
+
+\begin{lstlisting}[language=SQL, caption=Extrait de \texttt{02\_dimensions\_schema.sql}]
+CREATE SCHEMA IF NOT EXISTS dwh;
+SET search_path TO dwh;
+
+CREATE TABLE dwh.dim_patients (
+    patient_key      SERIAL PRIMARY KEY,        -- cle technique
+    patient_id       VARCHAR(10) UNIQUE,        -- cle metier
+    nom              VARCHAR(100),
+    prenom           VARCHAR(100),
+    sexe             CHAR(1),
+    date_naissance   DATE,
+    age              INTEGER,                   -- calcule par Talend
+    tranche_age      VARCHAR(20),               -- Enfant/Adulte/Senior
+    ville            VARCHAR(100),
+    telephone        VARCHAR(20),
+    groupe_sanguin   VARCHAR(5),
+    date_creation    DATE
+);
+\end{lstlisting}
+
+\highlight{
+\textbf{Justification des surrogate keys :} elles offrent (1) de meilleures performances de jointure (entier vs texte), (2) une indépendance vis-à-vis des systèmes sources, (3) la possibilité de gérer l'historisation ultérieurement.
+}
+
+\section{Alimentation via Talend}
+
+Six jobs Talend lisent le schéma \texttt{staging} et alimentent les dimensions du schéma \texttt{dwh}. Deux dimensions intègrent des transformations métier :
+
+\begin{itemize}
+    \item \texttt{dim\_patients} : calcul de l'\textbf{âge} et de la \textbf{tranche d'âge} (Enfant / Adulte / Senior).
+    \item \texttt{dim\_dates} : décomposition des dates en composantes temporelles (année, mois, trimestre, jour de la semaine).
+\end{itemize}
+
+\begin{lstlisting}[caption=Calcul de la tranche d'âge dans le tMap Talend]
+// Expression pour la colonne tranche_age :
+(TalendDate.getPartOfDate("YEAR", TalendDate.getCurrentDate()) -
+ TalendDate.getPartOfDate("YEAR", row1.date_naissance)) < 18 ? "Enfant" :
+(TalendDate.getPartOfDate("YEAR", TalendDate.getCurrentDate()) -
+ TalendDate.getPartOfDate("YEAR", row1.date_naissance)) < 60 ? "Adulte" :
+"Senior"
+\end{lstlisting}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-dim-patients.png}
+    \caption{Job Talend d'alimentation de \texttt{dim\_patients}}
+    \label{fig:job-dim-patients}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-dim-dates.png}
+    \caption{Job Talend d'alimentation de \texttt{dim\_dates}}
+    \label{fig:job-dim-dates}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-dim-date-tmap.png}
+    \caption{Schema de la dimension date}
+    \label{fig:job-dim-date-tmap}
+\end{figure}
+
+\section{Table de faits}
+
+La table \texttt{fact\_consultations} matérialise l'événement central : \textit{une ligne par consultation médicale}.
+
+\begin{lstlisting}[language=SQL, caption=Extrait de \texttt{03\_fact\_schema.sql}]
+CREATE TABLE dwh.fact_consultations (
+    fact_key          SERIAL PRIMARY KEY,
+    -- Cles etrangeres vers les 6 dimensions
+    consultation_key  INTEGER REFERENCES dwh.dim_consultations(consultation_key),
+    patient_key       INTEGER REFERENCES dwh.dim_patients(patient_key),
+    medecin_key       INTEGER REFERENCES dwh.dim_medecins(medecin_key),
+    service_key       INTEGER REFERENCES dwh.dim_services(service_key),
+    medicament_key    INTEGER REFERENCES dwh.dim_medicaments(medicament_key),
+    date_key          INTEGER REFERENCES dwh.dim_dates(date_key),
+    -- Mesures
+    duree_minutes     INTEGER,
+    cout_consultation INTEGER,
+    urgence           VARCHAR(3)
+);
+-- Index sur les FK pour optimiser les jointures analytiques
+CREATE INDEX idx_fact_patient ON dwh.fact_consultations(patient_key);
+-- (etc.)
+\end{lstlisting}
+
+\section{Alimentation de la table de faits}
+
+Un job Talend dédié réalise les jointures entre le staging et les dimensions pour récupérer les surrogate keys appropriées.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/job-fact.jpeg}
+    \caption{Job Talend d'alimentation de \texttt{fact\_consultations}}
+    \label{fig:job-fact}
+\end{figure}
+
+\highlight{
+\textbf{Résultat :} 5\,000 faits chargés avec \textbf{zéro clé étrangère nulle}, signe que toutes les jointures vers les dimensions ont fonctionné parfaitement.
+}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/fact-result.png}
+    \caption{Vérification : 5\,000 faits dans \texttt{fact\_consultations}}
+    \label{fig:fact-result}
+\end{figure}
+
+% ============================================================================
+%  CHAPITRE 6 — KPI ANALYTIQUES
+% ============================================================================
+\chapter{Indicateurs et analytiques SQL}
+
+\section{Objectif}
+
+L'exercice 5 consiste à exploiter le Data Warehouse pour produire des \textbf{indicateurs décisionnels hospitaliers} à l'aide de SQL analytique (fonctions fenêtres).
+
+\section{Table analytique enrichie}
+
+Une table \texttt{analytics\_consultations} matérialise une ligne par consultation, enrichie de colonnes calculées via fonctions fenêtres (\texttt{ROW\_NUMBER}, \texttt{RANK}, \texttt{AVG OVER}, \texttt{MIN/MAX OVER}).
+
+\begin{lstlisting}[language=SQL, caption=Fonctions analytiques dans \texttt{analytics\_consultations}]
+SELECT
+    f.fact_key, dp.patient_id, dm.specialite, ds.nom_service,
+    f.duree_minutes, f.cout_consultation,
+    -- Rang global par cout
+    ROW_NUMBER() OVER (ORDER BY f.cout_consultation DESC)       AS rang_cout_global,
+    -- Rang par service
+    RANK() OVER (PARTITION BY ds.service_key
+                 ORDER BY f.cout_consultation DESC)             AS rang_cout_service,
+    -- Cout moyen par service (window function)
+    ROUND(AVG(f.cout_consultation)
+          OVER (PARTITION BY ds.service_key), 0)                AS cout_moyen_service
+FROM dwh.fact_consultations f
+JOIN dwh.dim_patients dp ON f.patient_key = dp.patient_key
+-- (etc.)
+\end{lstlisting}
+
+\section{Les 8 vues KPI}
+
+Huit vues SQL ont été créées dans le schéma \texttt{dwh}, prêtes à être consommées par Metabase.
+
+\begin{table}[H]
+\centering
+\caption{Vues KPI créées}
+\label{tab:kpi-views}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Vue} & \textbf{Indicateur produit} \\
+\midrule
+\texttt{kpi\_consultations\_par\_service} & Volume de consultations et coût moyen par service \\
+\texttt{kpi\_consultations\_par\_medecin} & Activité de chaque médecin (classement) \\
+\texttt{kpi\_duree\_moyenne} & Durée moyenne, min, max par service \\
+\texttt{kpi\_taux\_urgences} & Pourcentage d'urgences par service \\
+\texttt{kpi\_cout\_moyen} & Coût moyen, total, min, max par service \\
+\texttt{kpi\_medicaments\_prescrits} & Top médicaments les plus prescrits \\
+\texttt{kpi\_patients\_critiques} & Patients ayant le plus d'urgences \\
+\texttt{kpi\_services\_sollicites} & Vue synthétique des services (volume, coût, urgences) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Résultats analytiques}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/kpi-services.png}
+    \caption{Résultat de la vue \texttt{kpi\_consultations\_par\_service}}
+    \label{fig:kpi-services}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/kpi-urgences.png}
+    \caption{Résultat de la vue \texttt{kpi\_taux\_urgences}}
+    \label{fig:kpi-urgences}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/kpi-medicaments.png}
+    \caption{Résultat de la vue \texttt{kpi\_medicaments\_prescrits}}
+    \label{fig:kpi-medicaments}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/kpi-critiques.png}
+    \caption{Résultat de la vue \texttt{kpi\_patients\_critiques}}
+    \label{fig:kpi-critiques}
+\end{figure}
+
+\highlight{
+\textbf{Quelques chiffres clés issus des KPI :}
+\begin{itemize}
+    \item Durée moyenne de consultation : \textbf{64,9 minutes}
+    \item Coût moyen : \textbf{77\,051 FCFA}
+    \item Taux d'urgences global : \textbf{49,7\%}
+    \item Top service : Cardiologie (552 consultations)
+\end{itemize}
+}
+
+% ============================================================================
+%  CHAPITRE 7 — DASHBOARDS METABASE
+% ============================================================================
+\chapter{Dashboards décisionnels Metabase}
+
+\section{Objectif}
+
+Construire \textbf{six dashboards interactifs} dans Metabase pour permettre aux administrateurs hospitaliers de visualiser les KPI en un coup d'œil.
+
+\section{Connexion à PostgreSQL}
+
+Metabase est connecté au Data Warehouse PostgreSQL en utilisant le nom de service interne du conteneur (\texttt{postgres}, et non \texttt{localhost}), car les deux conteneurs partagent le réseau Docker \texttt{hospital\_net}.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/metabase-connect.png}
+    \caption{Configuration de la connexion PostgreSQL dans Metabase}
+    \label{fig:metabase-connect}
+\end{figure}
+
+\section{Les six dashboards}
+
+\subsection{Dashboard 1 : Activité hospitalière}
+Vue d'ensemble de l'activité (KPI cards, tendance mensuelle, répartition globale).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-activite.png}
+    \caption{Dashboard 1 -- Activité hospitalière}
+    \label{fig:dash-activite}
+\end{figure}
+
+\subsection{Dashboard 2 : Urgences}
+Suivi du taux d'urgences par service et de leur évolution.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-urgences.png}
+    \caption{Dashboard 2 -- Urgences}
+    \label{fig:dash-urgences}
+\end{figure}
+
+\subsection{Dashboard 3 : Services}
+Analyse comparée des services (volume, capacité, durée moyenne).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-services.png}
+    \caption{Dashboard 3 -- Services}
+    \label{fig:dash-services}
+\end{figure}
+
+\subsection{Dashboard 4 : Médecins}
+Performance et activité des médecins par spécialité.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-medecins.png}
+    \caption{Dashboard 4 -- Médecins}
+    \label{fig:dash-medecins}
+\end{figure}
+
+\subsection{Dashboard 5 : Médicaments}
+Top médicaments prescrits et répartition par catégorie.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-medicaments.png}
+    \caption{Dashboard 5 -- Médicaments}
+    \label{fig:dash-medicaments}
+\end{figure}
+
+\subsection{Dashboard 6 : Coûts médicaux}
+Analyse financière par service, mois et catégorie.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/dash-couts.png}
+    \caption{Dashboard 6 -- Coûts médicaux}
+    \label{fig:dash-couts}
+\end{figure}
+
+% ============================================================================
+%  CHAPITRE 8 — MONGODB
+% ============================================================================
+\chapter{Stockage NoSQL et agrégations MongoDB}
+
+\section{Objectif}
+
+Exporter les données du Data Warehouse vers MongoDB sous forme de \textbf{dossiers patients consolidés} (un document JSON par patient avec sous-documents imbriqués), puis exploiter ces données via les pipelines d'agrégation MongoDB.
+
+\section{Modèle documentaire}
+
+Chaque patient est représenté par \textbf{un document MongoDB unique} contenant ses informations démographiques et trois tableaux imbriqués : \texttt{consultations}, \texttt{analyses}, \texttt{urgences}.
+
+\begin{lstlisting}[caption=Structure d'un document patient]
+{
+  "patient_id": "PAT0001",
+  "nom": "Soglo", "prenom": "Mawuli",
+  "age": 33, "tranche_age": "Adulte",
+  "ville": "Dapaong",
+  "consultations": [
+    { "consultation_id": "CONS04847",
+      "diagnostic": "Diabete",
+      "medecin": "Kponton",
+      "service": "Gynecologie",
+      "cout": 23907, "urgence": "Oui" },
+    ...
+  ],
+  "analyses":  [ ... ],
+  "urgences":  [ ... ]
+}
+\end{lstlisting}
+
+\highlight{
+\textbf{Avantage du modèle :} les jointures sont éliminées. Pour récupérer le dossier complet d'un patient, une seule requête MongoDB suffit, là où PostgreSQL nécessite six jointures.
+}
+
+\section{Export via Talend}
+
+Le job Talend d'export utilise les trois composants exigés par l'énoncé :
+\begin{itemize}
+    \item \texttt{tMongoDBConnection} : ouverture d'une connexion réutilisable,
+    \item \texttt{tPostgresqlInput} : lecture de la vue SQL \texttt{v\_dossiers\_patients},
+    \item \texttt{tMongoDBOutput} : insertion dans la collection \texttt{dossiers\_patients}.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/job-mongo-export.png}
+    \caption{Job Talend d'export vers MongoDB}
+    \label{fig:job-mongo-export}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/mongo-collection.png}
+    \caption{mongo-collection}{Collection \texttt{dossiers\_patients} dans Mongo Express}
+    \label{fig:mongo-collection}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/mongo-document.png}
+    \caption{Exemple d'un document patient avec ses tableaux imbriqués}
+    \label{fig:mongo-document}
+\end{figure}
+
+\section{Agrégations décisionnelles}
+
+Un script JavaScript (\texttt{06\_aggregations\_mongo.js}) regroupe huit pipelines d'agrégation MongoDB. Ils utilisent les opérateurs \texttt{\$unwind}, \texttt{\$group}, \texttt{\$match}, \texttt{\$project}, \texttt{\$sort}, \texttt{\$limit}, \texttt{\$avg}, \texttt{\$sum}, \texttt{\$size}, \texttt{\$filter}, \texttt{\$round}.
+
+\begin{lstlisting}[caption=Exemple : Top 10 patients critiques]
+db.dossiers_patients.aggregate([
+    { $match: { urgences: { $ne: [] } } },
+    { $project: {
+        patient_id: 1, nom: 1, prenom: 1, tranche_age: 1, _id: 0,
+        nb_urgences: { $size: "$urgences" },
+        nb_urgences_critiques: {
+            $size: { $filter: {
+                input: "$urgences", as: "u",
+                cond: { $eq: ["$$u.niveau_urgence", "Critique"] }
+            }}
+        }
+    }},
+    { $sort: { nb_urgences_critiques: -1, nb_urgences: -1 } },
+    { $limit: 10 }
+]);
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Pipelines d'agrégation MongoDB produits}
+\label{tab:mongo-agg}
+\begin{tabularx}{\textwidth}{l X}
+\toprule
+\textbf{Pipeline} & \textbf{Analyse produite} \\
+\midrule
+1. Patients par service & Nombre de patients distincts par service \\
+2. Urgences par niveau & Répartition par criticité + température moyenne \\
+3. Coûts moyens par service & Coût moyen, total et volume \\
+4. Top 10 médecins & Médecins les plus actifs \\
+5. Patients critiques & Top des patients à risque \\
+6. Tranche d'âge & Démographie des patients \\
+7. Top médicaments & Prescriptions les plus fréquentes \\
+8. Répartition par ville & Géographie des patients \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/mongo-agg-result1.png}
+    \caption{Résultat de l'agrégation \texttt{patients par service}}
+    \label{fig:mongo-agg-result1}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.90\textwidth]{images/mongo-agg-result2.png}
+    \caption{Résultat de l'agrégation \texttt{patients critiques}}
+    \label{fig:mongo-agg-result2}
+\end{figure}
+
+% ============================================================================
+%  CONCLUSION
+% ============================================================================
+\chapter{Conclusion et perspectives}
+
+\section{Bilan du projet}
+
+Le projet a permis la conception et la mise en œuvre complète d'une architecture Big Data hospitalière, depuis l'ingestion de sept sources hétérogènes jusqu'à la restitution d'indicateurs décisionnels via Metabase et MongoDB.
+
+Les neuf exercices ont été menés à bien :
+
+\begin{enumerate}
+    \item Déploiement d'un environnement Docker avec 8 conteneurs.
+    \item Ingestion ETL de 10\,360 enregistrements via 7 jobs Talend.
+    \item Modélisation de 6 dimensions analytiques avec surrogate keys.
+    \item Construction d'une table de faits centrale (5\,000 lignes).
+    \item Production d'une table analytique enrichie et de 8 vues KPI.
+    \item Création de 6 dashboards Metabase opérationnels.
+    \item Export vers MongoDB de 1\,000 dossiers patients enrichis.
+    \item Conception de 8 pipelines d'agrégation MongoDB.
+\end{enumerate}
+
+\section{Difficultés rencontrées}
+
+Plusieurs défis techniques ont été surmontés au cours du projet :
+
+\begin{itemize}
+    \item \textbf{Format Excel} : exception OLE résolue en activant le mode \texttt{xlsx} (Apache POI).
+    \item \textbf{Sous-documents MongoDB} : la stratégie initiale d'imbrication directe via Talend a été remplacée par une vue SQL utilisant \texttt{json\_agg()} de PostgreSQL, suivie d'une conversion post-import.
+    \item \textbf{Connexion Metabase à PostgreSQL} : utilisation du nom de service Docker (\texttt{postgres}) plutôt que \texttt{localhost}.
+\end{itemize}
+
+\section{Apports pédagogiques}
+
+Ce projet a permis de mettre en pratique :
+\begin{itemize}
+    \item la modélisation dimensionnelle (\textit{star schema} de Kimball),
+    \item l'orchestration ETL avec Talend,
+    \item l'écriture de fonctions analytiques SQL avancées,
+    \item la conception de pipelines NoSQL MongoDB,
+    \item le déploiement containerisé via Docker Compose.
+\end{itemize}
+
+\section{Perspectives d'évolution}
+
+Plusieurs pistes d'amélioration sont envisageables :
+\begin{itemize}
+    \item \textbf{Ingestion temps réel} : exploitation effective de Kafka pour le flux \texttt{urgences.json} (actuellement chargé en batch).
+    \item \textbf{Historisation} sur la dimension patients pour suivre l'évolution des informations.
+    \item \textbf{Machine Learning} : entraînement d'un modèle prédictif sur les patients à risque (régression logistique, random forest).
+    \item \textbf{Ouverture aux médecins} : développement d'un frontend léger (React/Vue) consommant les API Metabase.
+    \item \textbf{Sécurisation} : mise en place d'un chiffrement TLS et d'une gestion fine des droits par rôle.
+\end{itemize}
+
+\highlight{
+\textbf{Conclusion finale.} Ce projet démontre qu'avec des outils open-source maîtrisés (Docker, PostgreSQL, MongoDB, Talend, Metabase), il est possible de bâtir en quelques semaines une architecture Big Data complète, hybride et reproductible, capable de transformer des données hospitalières brutes en outils de pilotage opérationnels.
+}
+
+% ============================================================================
+%  BIBLIOGRAPHIE / RÉFÉRENCES
+% ============================================================================
+\chapter*{Références}
+\addcontentsline{toc}{chapter}{Références}
+
+\begin{enumerate}[label={[\arabic*]}]
+    \item Kimball, R. \& Ross, M. \textit{The Data Warehouse Toolkit: The Definitive Guide to Dimensional Modeling}, 3rd ed., Wiley, 2013.
+    \item Documentation Talend Open Studio. \url{https://help.talend.com}
+    \item Documentation PostgreSQL 16. \url{https://www.postgresql.org/docs/16/}
+    \item Documentation MongoDB. \url{https://docs.mongodb.com}
+    \item Documentation Docker Compose. \url{https://docs.docker.com/compose/}
+    \item Documentation Metabase. \url{https://www.metabase.com/docs/}
+    \item Sujet du projet INF2223 -- Hôpital de Tokoin, EPL, 2025-2026.
+\end{enumerate}
+
+\end{document}

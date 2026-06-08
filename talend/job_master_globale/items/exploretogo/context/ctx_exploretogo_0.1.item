@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:talendfile="platform:/resource/org.talend.model/model/TalendFile.xsd">
+  <talendfile:ContextType xmi:id="_yHlSUFePEfGHYM3k01KbFw" confirmationNeeded="false" name="Docker">
+    <contextParameter xmi:id="_yHlSUVePEfGHYM3k01KbFw" comment="" name="db_host" prompt="db_host?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="postgres"/>
+    <contextParameter xmi:id="_yHlSUlePEfGHYM3k01KbFw" comment="" name="db_port" prompt="db_port?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="5432"/>
+    <contextParameter xmi:id="_yHlSU1ePEfGHYM3k01KbFw" comment="" name="db_name" prompt="db_name?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="exploretogo"/>
+    <contextParameter xmi:id="_yHlSVFePEfGHYM3k01KbFw" comment="" name="db_user" prompt="db_user?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="explore"/>
+    <contextParameter xmi:id="_yHlSVVePEfGHYM3k01KbFw" comment="" name="db_password" prompt="db_password?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="explore123"/>
+    <contextParameter xmi:id="_yHlSVlePEfGHYM3k01KbFw" comment="" name="data_dir" prompt="data_dir?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="/app/data"/>
+    <contextParameter xmi:id="_RojMwFsUEfGDuMM_hsKZ4A" comment="" name="db_schema_staging" prompt="db_schema_staging?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="staging"/>
+    <contextParameter xmi:id="_RojMwVsUEfGDuMM_hsKZ4A" comment="" name="db_schema_core" prompt="db_schema_core?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="core"/>
+  </talendfile:ContextType>
+  <talendfile:ContextType xmi:id="_W3x5IFePEfGHYM3k01KbFw" confirmationNeeded="false" name="Local">
+    <contextParameter xmi:id="_W308cFePEfGHYM3k01KbFw" comment="" name="db_host" prompt="db_host?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="localhost"/>
+    <contextParameter xmi:id="_W308cVePEfGHYM3k01KbFw" comment="" name="db_port" prompt="db_port?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="5432"/>
+    <contextParameter xmi:id="_W308clePEfGHYM3k01KbFw" comment="" name="db_name" prompt="db_name?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="exploretogo"/>
+    <contextParameter xmi:id="_W308c1ePEfGHYM3k01KbFw" comment="" name="db_user" prompt="db_user?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="explore"/>
+    <contextParameter xmi:id="_W308dFePEfGHYM3k01KbFw" comment="" name="db_password" prompt="db_password?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="explore123"/>
+    <contextParameter xmi:id="_W308dVePEfGHYM3k01KbFw" comment="" name="data_dir" prompt="data_dir?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="D:\Master\1_année\Semestre 2\INF2227 (Technique et outils de production)\projet_INF2227\data"/>
+    <contextParameter xmi:id="_RojMwlsUEfGDuMM_hsKZ4A" comment="" name="db_schema_staging" prompt="db_schema_staging?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="staging"/>
+    <contextParameter xmi:id="_RojMw1sUEfGDuMM_hsKZ4A" comment="" name="db_schema_core" prompt="db_schema_core?" promptNeeded="false" repositoryContextId="built-in" type="id_String" value="core"/>
+  </talendfile:ContextType>
+</xmi:XMI>

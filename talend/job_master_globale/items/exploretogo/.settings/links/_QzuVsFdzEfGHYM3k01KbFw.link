@@ -1,0 +1,32 @@
+{
+  "itemId" : "_QzuVsFdzEfGHYM3k01KbFw",
+  "contextList" : [ {
+    "contextName" : "Local",
+    "repoId" : "_W2gGwFePEfGHYM3k01KbFw",
+    "parameterList" : [ {
+      "id" : "_W308cFePEfGHYM3k01KbFw",
+      "name" : "db_host"
+    }, {
+      "id" : "_W308cVePEfGHYM3k01KbFw",
+      "name" : "db_port"
+    }, {
+      "id" : "_W308clePEfGHYM3k01KbFw",
+      "name" : "db_name"
+    }, {
+      "id" : "_W308c1ePEfGHYM3k01KbFw",
+      "name" : "db_user"
+    }, {
+      "id" : "_W308dFePEfGHYM3k01KbFw",
+      "name" : "db_password"
+    }, {
+      "id" : "_W308dVePEfGHYM3k01KbFw",
+      "name" : "data_dir"
+    }, {
+      "id" : "_RojMwlsUEfGDuMM_hsKZ4A",
+      "name" : "db_schema_staging"
+    }, {
+      "id" : "_RojMw1sUEfGDuMM_hsKZ4A",
+      "name" : "db_schema_core"
+    } ]
+  } ]
+}
