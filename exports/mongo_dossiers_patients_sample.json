@@ -1,0 +1,178 @@
+{
+	"_id": {
+		"$oid": "6a173b57bdebe80eaed6313f"
+	},
+	"patient_id": "PAT0001",
+	"nom": "Soglo",
+	"prenom": "Mawuli",
+	"sexe": "M",
+	"age": 33,
+	"tranche_age": "Adulte",
+	"telephone": "Dapaong",
+	"groupe_sanguin": "AB+",
+	"date_naissance": "1993-12-02",
+	"consultations": [
+		{
+			"consultation_id": "CONS02254",
+			"date": "2024-05-23",
+			"diagnostic": "Fièvre typhoïde",
+			"medecin": "Ahlonsou",
+			"specialite": "Psychiatrie",
+			"service": "Laboratoire",
+			"medicament": "Fervex",
+			"duree_minutes": 73,
+			"cout": 86469,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS04847",
+			"date": "2024-08-17",
+			"diagnostic": "Diabète",
+			"medecin": "Kponton",
+			"specialite": "Gynécologie",
+			"service": "Gynécologie",
+			"medicament": "Fervex",
+			"duree_minutes": 99,
+			"cout": 23907,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS04719",
+			"date": "2024-12-16",
+			"diagnostic": "Paludisme",
+			"medecin": "Soglo",
+			"specialite": "Cardiologie",
+			"service": "Gynécologie",
+			"medicament": "Artemether",
+			"duree_minutes": 35,
+			"cout": 63020,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS03957",
+			"date": "2025-03-14",
+			"diagnostic": "Gastrite",
+			"medecin": "Agbeko",
+			"specialite": "ORL",
+			"service": "Hospitalisation",
+			"medicament": "Fervex",
+			"duree_minutes": 54,
+			"cout": 40918,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS00113",
+			"date": "2025-03-20",
+			"diagnostic": "Anémie",
+			"medecin": "Eklu",
+			"specialite": "Urgences",
+			"service": "Hospitalisation",
+			"medicament": "Ventoline",
+			"duree_minutes": 42,
+			"cout": 67104,
+			"urgence": "Non"
+		},
+		{
+			"consultation_id": "CONS00456",
+			"date": "2025-08-02",
+			"diagnostic": "Allergie",
+			"medecin": "Goka",
+			"specialite": "ORL",
+			"service": "Pédiatrie",
+			"medicament": "Ventoline",
+			"duree_minutes": 58,
+			"cout": 85745,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS04747",
+			"date": "2025-12-31",
+			"diagnostic": "Fracture",
+			"medecin": "Nyadanu",
+			"specialite": "Pédiatrie",
+			"service": "Radiologie",
+			"medicament": "Artemether",
+			"duree_minutes": 40,
+			"cout": 83418,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS03240",
+			"date": "2026-04-07",
+			"diagnostic": "Asthme",
+			"medecin": "Wonyra",
+			"specialite": "ORL",
+			"service": "Pharmacie",
+			"medicament": "Diclofenac",
+			"duree_minutes": 98,
+			"cout": 29618,
+			"urgence": "Oui"
+		},
+		{
+			"consultation_id": "CONS03854",
+			"date": "2026-04-22",
+			"diagnostic": "Anémie",
+			"medecin": "Ahlonsou",
+			"specialite": "Psychiatrie",
+			"service": "Neurologie",
+			"medicament": "Vitamine C",
+			"duree_minutes": 104,
+			"cout": 35589,
+			"urgence": "Oui"
+		}
+	],
+	"analyses": [
+		{
+			"analyse_id": "ANL00472",
+			"type_analyse": "Glycémie",
+			"resultat": "Normal",
+			"valeur": 118.15,
+			"unite": "mg/dL",
+			"date": "2024-10-17"
+		},
+		{
+			"analyse_id": "ANL01283",
+			"type_analyse": "Glycémie",
+			"resultat": "Négatif",
+			"valeur": 73.52,
+			"unite": "mg/dL",
+			"date": "2025-01-28"
+		},
+		{
+			"analyse_id": "ANL01487",
+			"type_analyse": "Créatinine",
+			"resultat": "Anormal",
+			"valeur": 125.74,
+			"unite": "g/L",
+			"date": "2024-09-14"
+		},
+		{
+			"analyse_id": "ANL01587",
+			"type_analyse": "Bilan hépatique",
+			"resultat": "Anormal",
+			"valeur": 195.19,
+			"unite": "g/L",
+			"date": "2024-12-21"
+		}
+	],
+	"urgences": [
+		{
+			"urgence_id": "URG00430",
+			"niveau_urgence": "Faible",
+			"symptomes": "Traumatisme crânien",
+			"temperature": 37,
+			"tension": "16/6",
+			"statut": "Critique",
+			"timestamp": "2025-12-28 04:06:49"
+		},
+		{
+			"urgence_id": "URG00520",
+			"niveau_urgence": "Moyen",
+			"symptomes": "Douleurs thoraciques",
+			"temperature": 38,
+			"tension": "12/7",
+			"statut": "Transféré",
+			"timestamp": "2025-10-01 11:45:14"
+		}
+	]
+}
